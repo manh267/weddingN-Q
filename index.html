@@ -503,7 +503,7 @@ function submitRSVP(e){
            <h2 class="text-5xl! lg:text-6xl! font-title mb-2">
             Thank you          </h2>
           <p>
-            Sự hiện diện của quý vị là niềm vui và vinh hạnh cho gia đình chúng tôi. Chân thành cám ơn!          </p>
+            Sự hiện diện của quý vị là niềm vui và vinh hạnh cho gia đình chúng tôi. Chân thành cảm ơn!          </p>
         </div>
       </div>
   </div>
@@ -529,15 +529,15 @@ function submitRSVP(e){
 <div class="simple-modal-box" style="max-width:340px;background:linear-gradient(160deg,#7a1522,#5B101B 55%,#7a1522);padding:28px 20px;">
     <button class="simple-modal-close" type="button" onclick="closeModal('modal-gift')" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line fill="none" stroke="#fff" stroke-width="1.1" x1="1" y1="1" x2="13" y2="13"></line><line fill="none" stroke="#fff" stroke-width="1.1" x1="13" y1="1" x2="1" y2="13"></line></svg></button>
     <div class="text-center" style="color:#f3e6d8;">
-      <div style="font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;margin-bottom:14px;">Gửi Hỷ</div>
+      <div style="font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;margin-bottom:14px;">Gửi hỷ</div>
       <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
         <div style="cursor:pointer;text-align:center;" onclick="openQrFor('Xuân Quyết')">
           <img src="https://itndgocigbwsddblvljn.supabase.co/storage/v1/object/public/cuoiN&Q/logo%20N&Q.png" alt="Bao lì xì Xuân Quyết" style="width:110px;height:150px;object-fit:cover;border-radius:6px;border:1px solid #d8b16a;display:block;">
           <div style="margin-top:6px;font-size:.75rem;color:#e9c9a8;">Xuân Quyết</div>
         </div>
-        <div style="cursor:pointer;text-align:center;" onclick="openQrFor('Chu Ngát')">
-          <img src="https://itndgocigbwsddblvljn.supabase.co/storage/v1/object/public/cuoiN&Q/logo%20N&Q.png" alt="Bao lì xì Chu Ngát" style="width:110px;height:150px;object-fit:cover;border-radius:6px;border:1px solid #d8b16a;display:block;">
-          <div style="margin-top:6px;font-size:.75rem;color:#e9c9a8;">Chu Ngát</div>
+        <div style="cursor:pointer;text-align:center;" onclick="openQrFor('Hồng Ngát')">
+          <img src="https://itndgocigbwsddblvljn.supabase.co/storage/v1/object/public/cuoiN&Q/logo%20N&Q.png" alt="Bao lì xì Hồng Ngát" style="width:110px;height:150px;object-fit:cover;border-radius:6px;border:1px solid #d8b16a;display:block;">
+          <div style="margin-top:6px;font-size:.75rem;color:#e9c9a8;">Hồng Ngát</div>
         </div>
       </div>
     </div>
@@ -571,8 +571,8 @@ function submitRSVP(e){
 function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 function openQrFor(name){
-  document.getElementById('qr-name').textContent = 'Chuyển khoản tới ' + name;
-  var qrLinks = { 'Xuân Quyết': 'https://itndgocigbwsddblvljn.supabase.co/storage/v1/object/public/cuoiN&Q/QR%20re.jpg', 'Chu Ngát': 'https://itndgocigbwsddblvljn.supabase.co/storage/v1/object/public/cuoiN&Q/QR.jpg' };
+  document.getElementById('qr-name').textContent = 'Quà mừng tới ' + name;
+  var qrLinks = { 'Xuân Quyết': 'https://itndgocigbwsddblvljn.supabase.co/storage/v1/object/public/cuoiN&Q/QR%20re.jpg', 'Hồng Ngát': 'https://itndgocigbwsddblvljn.supabase.co/storage/v1/object/public/cuoiN&Q/QR.jpg' };
   document.getElementById('dynamic-qr-code').src = qrLinks[name] || '';
   document.getElementById('download-qr').href = qrLinks[name] || '#';
   openModal('qr-modal');
