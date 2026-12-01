@@ -29,6 +29,34 @@
   .font-primary{font-family:'Inter',sans-serif!important;}
 </style>
 
+
+<!-- ===== BẢNG MÀU: giữ màu gốc + thêm màu mới. Muốn bỏ hiệu ứng nhiều màu: xoá cả khối này ===== -->
+<style id="bang-mau">
+:root{
+  /* màu gốc (giữ nguyên) */
+  --c-red:#8F1D2C; --c-burgundy:#5B101B; --c-beige:#E9DDCB;
+  --c-ivory:#F7F1E7; --c-gold:#B08A4A; --c-ink:#30251F;
+  /* màu mới thêm */
+  --c-jade:#2F5D50; --c-terracotta:#B5573A; --c-plum:#6B2D5C;
+  --c-navy:#2B3A55; --c-rose:#C98B8B;
+}
+/* mỗi phần một màu nhấn: sửa var(--c-...) để đổi màu */
+#invitation{--accent:var(--c-red);}
+#invitation-list .invi-card:nth-child(odd){--accent:var(--c-jade);}
+#invitation-list .invi-card:nth-child(even){--accent:var(--c-plum);}
+#album{--accent:var(--c-terracotta);}
+#wish{--accent:var(--c-jade);}
+
+#invitation .text-primary,
+#invitation-list .text-primary{color:var(--accent)!important;}
+#invitation .bg-primary{background-color:var(--accent)!important;}
+#invitation-list .invi-card .bg-primary{background-color:var(--accent)!important;}
+#invitation-list .btn-primary,
+#invitation .btn-primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;}
+#invitation-list .divider::before,#invitation-list .divider::after{background-color:var(--accent)!important;}
+#album h2{color:var(--accent)!important;}
+#wish .btn{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;}
+</style>
 </head>
 <body class="bg-base! font-primary" data-aos-easing="ease-in-out" data-aos-duration="2000" data-aos-delay="0">
 
