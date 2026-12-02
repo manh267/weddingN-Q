@@ -30,32 +30,49 @@
 </style>
 
 
-<!-- ===== BẢNG MÀU: giữ màu gốc + thêm màu mới. Muốn bỏ hiệu ứng nhiều màu: xoá cả khối này ===== -->
-<style id="bang-mau">
-:root{
-  /* màu gốc (giữ nguyên) */
-  --c-red:#8F1D2C; --c-burgundy:#5B101B; --c-beige:#E9DDCB;
-  --c-ivory:#F7F1E7; --c-gold:#B08A4A; --c-ink:#30251F;
-  /* màu mới thêm */
-  --c-jade:#2F5D50; --c-terracotta:#B5573A; --c-plum:#6B2D5C;
-  --c-navy:#2B3A55; --c-rose:#C98B8B;
-}
-/* mỗi phần một màu nhấn: sửa var(--c-...) để đổi màu */
-#invitation{--accent:var(--c-red);}
-#invitation-list .invi-card:nth-child(odd){--accent:var(--c-jade);}
-#invitation-list .invi-card:nth-child(even){--accent:var(--c-plum);}
-#album{--accent:var(--c-terracotta);}
-#wish{--accent:var(--c-jade);}
+<!-- ===== ĐỔI MÀU WEB: chấm màu góc trái dưới. Chấm đầu tiên = màu gốc ===== -->
+<style id="theme-switcher">
+/* mỗi theme có 3 giá trị: --acc (màu chính), --acc2 (màu sáng hơn), --tint (nền trang) — sửa mã màu ở đây để đổi */
+html[data-theme="blue"]  {--acc:#2F56A8;--acc2:#6C9BFF;--tint:#EEF3FC;}
+html[data-theme="gold"]  {--acc:#A87A1E;--acc2:#E6B54A;--tint:#FBF5E4;}
+html[data-theme="teal"]  {--acc:#1F7A6D;--acc2:#5CC7B5;--tint:#EAF6F3;}
+html[data-theme="orange"]{--acc:#C2551F;--acc2:#F59A6B;--tint:#FDF0E8;}
+html[data-theme="light"] {--acc:#4A4F63;--acc2:#AEB6D0;--tint:#F4F6FB;}
 
-#invitation .text-primary,
-#invitation-list .text-primary{color:var(--accent)!important;}
-#invitation .bg-primary{background-color:var(--accent)!important;}
-#invitation-list .invi-card .bg-primary{background-color:var(--accent)!important;}
-#invitation-list .btn-primary,
-#invitation .btn-primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;}
-#invitation-list .divider::before,#invitation-list .divider::after{background-color:var(--accent)!important;}
-#album h2{color:var(--accent)!important;}
-#wish .btn{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;}
+html[data-theme]{--color-primary:var(--acc);}
+html[data-theme] body{background-color:var(--tint)!important;}
+html[data-theme] .text-primary{color:var(--acc)!important;}
+html[data-theme] .bg-primary{background-color:var(--acc)!important;}
+html[data-theme] .border-primary{border-color:var(--acc)!important;}
+html[data-theme] .btn-primary,html[data-theme] .button-primary,html[data-theme] #wish .btn{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;}
+html[data-theme] .open-thiep{background:var(--acc)!important;}
+html[data-theme] .btn-music,html[data-theme] .gift-box-module button{background:linear-gradient(135deg,var(--acc),var(--acc2))!important;}
+html[data-theme] #about h2,html[data-theme] #album h2,html[data-theme] #invitation-list .heading .font-script{color:var(--acc)!important;}
+body,.text-primary,.bg-primary,.btn,h2{transition:background-color .5s ease,color .5s ease,border-color .5s ease;}
+
+
+/* ===== Ngày Chung Đôi: màu gốc = ô đỏ #8F1D2C, chữ trắng; khi đổi theme thì đổi theo ===== */
+:root{--cd-box:#8F1D2C;}
+html[data-theme]{--cd-bg:var(--tint);--cd-ink:var(--acc);--cd-box:var(--acc);}
+.uk-countdown>div{background:var(--cd-box)!important;color:#fff!important;box-shadow:0 6px 16px rgba(91,16,27,.18);}
+.uk-countdown>div *{color:#fff;}
+.countdown{transition:background-color .5s ease;}
+
+/* ===== Save The Date: ảnh nền + lớp phủ tối, chữ trắng (giống phần "Bạn sẽ đến chứ") ===== */
+.inv-photo{position:relative;background-size:cover;background-position:center;}
+.inv-photo::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.62);}  /* chỉnh .62 để tối/sáng hơn */
+.inv-photo .invitation-card{position:relative;z-index:1;}
+#invitation .inv-photo .invitation-item{background:transparent!important;box-shadow:none!important;border-color:rgba(255,255,255,.75)!important;}
+#invitation .inv-photo .title p,
+#invitation .inv-photo .content,
+#invitation .inv-photo .content *{color:#fff!important;}
+#invitation .inv-photo .bg-primary{background-color:#fff!important;}
+#invitation .inv-photo .btn-primary{background:#fff!important;border-color:#fff!important;color:var(--acc,#30251F)!important;}
+#invitation .inv-photo .btn-primary *{color:var(--acc,#30251F)!important;}
+#theme-dots{position:fixed;left:12px;bottom:14px;z-index:99990;display:flex;gap:8px;padding:8px 10px;border-radius:999px;background:rgba(20,20,30,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.25);}
+#theme-dots button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .2s ease;}
+#theme-dots button:hover{transform:scale(1.15);}
+#theme-dots button.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35);}
 </style>
 </head>
 <body class="bg-base! font-primary" data-aos-easing="ease-in-out" data-aos-duration="2000" data-aos-delay="0">
@@ -160,11 +177,11 @@
     <div class="uk-grid uk-grid-collapse uk-child-width-1-2@m uk-grid-stack" uk-grid="">
       <!-- countdown -->
       <div class="uk-first-column">
-        <div class="countdown px-4 md:px-8 lg:px-10 w-full flex flex-col justify-center relative" style="position:relative!important;min-height:380px;background:#fdf6ec;">
-  <div class="h-full w-full flex flex-col justify-center relative! z-1 py-10" style="color:#5B101B;">
+        <div class="countdown px-4 md:px-8 lg:px-10 w-full flex flex-col justify-center relative" style="position:relative!important;min-height:380px;background:var(--cd-bg,#fdf6ec);">
+  <div class="h-full w-full flex flex-col justify-center relative! z-1 py-10" style="color:var(--cd-ink,#5B101B);">
     <div class="cd_title text-center">
       <div style="font-size:1.8rem;line-height:1;margin-bottom:6px;">💍</div>
-      <h2 class="text-2xl md:text-3xl font-title" style="color:#5B101B;">
+      <h2 class="text-2xl md:text-3xl font-title" style="color:var(--cd-ink,#5B101B);">
         Ngày Chung Đôi      </h2>
 
       <div class="grid my-6 grid-cols-4 gap-2 md:gap-6 text-primary relative uk-countdown" uk-countdown="date: 2027-01-03 13:00:00" role="timer">
@@ -195,7 +212,7 @@
       <!-- end countdown -->
 
       <!-- invitation -->
-      <div class="min-h-[500px] uk-grid-margin uk-first-column">
+      <div class="min-h-[500px] uk-grid-margin uk-first-column inv-photo" style="background-image:url(https://itndgocigbwsddblvljn.supabase.co/storage/v1/object/public/cuoiN&Q/ngoaicanh8.jpg)">
         <div class="invitation-card relative z-1 text-center px-4 flex flex-col justify-center text-base-content py-10">
           
           
@@ -696,4 +713,29 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
-</div></body></html>
+</div>
+<div id="theme-dots" aria-label="Đổi màu giao diện">
+  <button type="button" data-t="goc"    title="Màu gốc"   style="background:linear-gradient(135deg,#8F1D2C,#D8B16A)"></button>
+  <button type="button" data-t="blue"   title="Xanh dương" style="background:#4F7DF3"></button>
+  <button type="button" data-t="gold"   title="Vàng"       style="background:#E6B54A"></button>
+  <button type="button" data-t="teal"   title="Xanh ngọc"  style="background:linear-gradient(135deg,#4FB8A8,#7ED3C4)"></button>
+  <button type="button" data-t="orange" title="Cam"        style="background:#F59A6B"></button>
+  <button type="button" data-t="light"  title="Trắng"      style="background:#EEF1F8"></button>
+</div>
+<script>
+(function(){
+  var KEY='wedding-theme', root=document.documentElement;
+  function apply(t){
+    t=t||'goc';
+    if(t==='goc') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+    document.querySelectorAll('#theme-dots button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+    try{localStorage.setItem(KEY,t);}catch(e){}
+  }
+  document.querySelectorAll('#theme-dots button').forEach(function(b){
+    b.addEventListener('click',function(){apply(b.dataset.t);});
+  });
+  var saved='goc'; try{saved=localStorage.getItem(KEY)||'goc';}catch(e){}
+  apply(saved);
+})();
+</script>
+</body></html>
